@@ -142,19 +142,40 @@ def age_potential_multiplier(age) -> float:
     return 1.0
 
 
-def potential_rating(game_potential, performance, age=None) -> float | None:
-    """Final Potential = blend(game potential, performance trajectory) × age curve."""
-    cfg = _load("rating_model.json")["potential"]
-    if game_potential is not None and performance is not None:
-        wg, wp = cfg["game_potential"], cfg["performance_trajectory"]
-        base = (game_potential * wg + performance * wp) / (wg + wp)
-    elif game_potential is not None:
-        base = game_potential
-    elif performance is not None:
-        base = performance
-    else:
+def base_potential(game_potential) -> float | None:
+    """Base (raw) unified potential = FM 60% + Sofifa 40% (the `game_potential`
+    already blends them). NEVER modified by age — preserved unchanged (spec §18)."""
+    return game_potential
+
+
+def development_score(base_potential, age=None) -> float | None:
+    """Development score = base potential × age curve (raw potential preserved)."""
+    if base_potential is None:
         return None
-    return round(min(100.0, base * age_potential_multiplier(age)), 2)
+    return round(min(100.0, base_potential * age_potential_multiplier(age)), 2)
+
+
+def potential_rating(game_potential, performance=None, age=None) -> float | None:
+    """Final Potential = development score (base potential × age curve).
+
+    `performance` is accepted for backward compatibility but is no longer part of
+    Potential (spec A3 — Potential is FM/Sofifa game potential only).
+    """
+    return development_score(base_potential(game_potential), age)
+
+
+def coverage_tier(coverage) -> str:
+    """Three-tier coverage gate (spec §19/A6):
+    ≥0.60 → 'eligible'; 0.40–0.60 → 'low_confidence'; <0.40 → 'insufficient_data'.
+    """
+    if coverage is None:
+        return "insufficient_data"
+    gate = _load("rating_model.json").get("coverage_gate", {"eligible": 0.60, "low_confidence": 0.40})
+    if coverage >= gate["eligible"]:
+        return "eligible"
+    if coverage >= gate["low_confidence"]:
+        return "low_confidence"
+    return "insufficient_data"
 
 
 # ── load game ability from DB ─────────────────────────────────────────────────

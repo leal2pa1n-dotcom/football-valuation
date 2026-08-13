@@ -45,6 +45,8 @@ COLUMN_MIGRATIONS = [
     # Phase 31/B3 — rating versioning + FM normalized attributes (materialized)
     ("31.0", "ALTER TABLE player_dimension_scores ADD COLUMN IF NOT EXISTS calculation_version VARCHAR(20)"),
     ("31.0", "ALTER TABLE fm_attributes ADD COLUMN IF NOT EXISTS attributes_normalized JSONB"),
+    # Potential split (spec §18): preserve raw base potential separate from development score
+    ("41.0", "ALTER TABLE player_dimension_scores ADD COLUMN IF NOT EXISTS base_potential_score NUMERIC(5,2)"),
     # League Registry (spec: LEAGUE_REGISTRY_SPEC.md) — richer competition model
     ("40.0", "ALTER TABLE competitions ADD COLUMN IF NOT EXISTS code VARCHAR(30)"),
     ("40.0", "ALTER TABLE competitions ADD COLUMN IF NOT EXISTS country_code VARCHAR(3)"),

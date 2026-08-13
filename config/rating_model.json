@@ -13,6 +13,10 @@
     "performance_trajectory": 0.4
   },
   "min_coverage": 0.6,
+  "coverage_gate": {
+    "eligible": 0.60,
+    "low_confidence": 0.40
+  },
   "age_potential_curve": [
     {"max_age": 20, "multiplier": 1.12},
     {"max_age": 23, "multiplier": 1.06},

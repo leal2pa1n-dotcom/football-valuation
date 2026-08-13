@@ -307,7 +307,8 @@ class PlayerDimensionScore(Base):
     data_coverage = Column(Numeric(5, 4))
     confidence = Column(Numeric(5, 4))
     ability_score = Column(Numeric(5, 2))       # Phase 10: game ability (FM CA/Sofifa overall → 0-100)
-    potential_score = Column(Numeric(5, 2))     # Phase 10: game potential (FM PA/Sofifa potential → 0-100)
+    potential_score = Column(Numeric(5, 2))     # development score (base potential × age curve)
+    base_potential_score = Column(Numeric(5, 2))  # raw unified potential (FM 60% + Sofifa 40%, unchanged by age)
     calculation_version = Column(String(20))    # Phase 31/B3: rating config version
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 

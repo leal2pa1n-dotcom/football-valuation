@@ -423,15 +423,22 @@ createApp({
 
     async loadPlayers() {
       try {
+        if (window.EMBEDDED && window.EMBEDDED.ratings) { this.players = window.EMBEDDED.ratings; return; }
         const r = await fetch('/ratings?limit=500');
         this.players = await r.json();
       } catch (e) { console.error(e); }
     },
     async loadPositionWeights() {
-      try { const r = await fetch('/positions/weights'); this.positionWeights = await r.json(); } catch (e) { console.error(e); }
+      try {
+        if (window.EMBEDDED && window.EMBEDDED.positions) { this.positionWeights = window.EMBEDDED.positions; return; }
+        const r = await fetch('/positions/weights'); this.positionWeights = await r.json();
+      } catch (e) { console.error(e); }
     },
     async loadCompetitions() {
-      try { const r = await fetch('/competitions'); this.competitions = await r.json(); } catch (e) { console.error(e); }
+      try {
+        if (window.EMBEDDED && window.EMBEDDED.competitions) { this.competitions = window.EMBEDDED.competitions; return; }
+        const r = await fetch('/competitions'); this.competitions = await r.json();
+      } catch (e) { console.error(e); }
     },
     providerNames(p) {
       if (!p) return '—';
@@ -494,10 +501,42 @@ createApp({
       chart.resize();
     },
     async loadProviders() {
-      try { const r = await fetch('/providers/health'); this.providers = await r.json(); } catch (e) { console.error(e); }
+      try {
+        if (window.EMBEDDED && window.EMBEDDED.providers) { this.providers = window.EMBEDDED.providers; return; }
+        const r = await fetch('/providers/health'); this.providers = await r.json();
+      } catch (e) { console.error(e); }
     },
     async openPlayer(pid) {
       this.view = 'detail';
+      // static snapshot: read from embedded data (no fetch)
+      if (window.EMBEDDED) {
+        const p = (window.EMBEDDED.ratings || []).find(x => x.player_id === pid);
+        const dims = ['scoring', 'creating', 'progression', 'ball_control',
+                      'dribbling', 'defending', 'pressing_proxy', 'aerial'];
+        const radar = p ? {
+          player_id: pid, position: p.position,
+          overall_score: p.overall_score, ability_score: p.ability_score,
+          potential_score: p.potential_score, base_potential_score: p.base_potential_score,
+          data_coverage: p.data_coverage, confidence: p.confidence,
+          dimensions: dims.filter(k => p[k] != null).map(k => ({ name: k.toUpperCase(), value: p[k] })),
+        } : null;
+        this.detail = {
+          name: p ? p.full_name : ('#' + pid),
+          position: p?.position, nationality: p?.nationality,
+          overall: p?.overall_score, ability: p?.ability_score, potential: p?.potential_score,
+          coverage: p?.data_coverage, confidence: p?.confidence,
+        };
+        this.fm = (window.EMBEDDED.fm || {})[pid] || null;
+        this.sofifa = (window.EMBEDDED.sofifa || {})[pid] || null;
+        this.history = []; this.ratingHistory = []; this.sources = [];
+        this.$nextTick(() => {
+          this.renderPerformanceRadar(radar);
+          this.renderFmRadar(this.fm);
+          this.renderSofifaRadar(this.sofifa);
+          this.renderHistory(); this.renderSeasonTrend(); this.renderSourceComparison();
+        });
+        return;
+      }
       try {
         const [radar, fm, sofifa, hist, base, ratingHist, sources] = await Promise.all([
           fetch(`/players/${pid}/radar`).then(r => r.ok ? r.json() : null),

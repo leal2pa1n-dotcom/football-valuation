@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from db.connection import get_session
 from db import models
-from rating.ability import min_coverage
+from rating.ability import min_coverage, coverage_tier
 
 router = APIRouter(prefix="/ratings", tags=["ratings"])
 
@@ -29,9 +29,11 @@ class RatingOut(BaseModel):
     overall_score: float | None = None
     ability_score: float | None = None
     potential_score: float | None = None
+    base_potential_score: float | None = None
     data_coverage: float | None = None
     confidence: float | None = None
     is_formal: bool = False
+    coverage_tier: str = "insufficient_data"
     scoring: float | None = None
     creating: float | None = None
     progression: float | None = None
@@ -156,12 +158,11 @@ def list_ratings(
             overall_score=_f(r.PlayerDimensionScore.overall_score),
             ability_score=_f(r.PlayerDimensionScore.ability_score),
             potential_score=_f(r.PlayerDimensionScore.potential_score),
+            base_potential_score=_f(r.PlayerDimensionScore.base_potential_score),
             data_coverage=_f(r.PlayerDimensionScore.data_coverage),
             confidence=_f(r.PlayerDimensionScore.confidence),
-            is_formal=bool(
-                r.PlayerDimensionScore.data_coverage is not None
-                and float(r.PlayerDimensionScore.data_coverage) >= min_coverage()
-            ),
+            coverage_tier=coverage_tier(_f(r.PlayerDimensionScore.data_coverage)),
+            is_formal=coverage_tier(_f(r.PlayerDimensionScore.data_coverage)) == "eligible",
             scoring=_f(r.PlayerDimensionScore.scoring_score),
             creating=_f(r.PlayerDimensionScore.creating_score),
             progression=_f(r.PlayerDimensionScore.progression_score),

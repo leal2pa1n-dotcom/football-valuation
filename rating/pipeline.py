@@ -15,7 +15,7 @@ from db.connection import get_session
 from rating.scoring import compute_ratings
 from rating.market_value import compute_market_value, age_from_dob
 from rating.canonical_loader import load_players as load_players_canonical
-from rating.ability import load_game_ability, ability_rating, potential_rating
+from rating.ability import load_game_ability, ability_rating, potential_rating, base_potential, development_score
 
 # player_stats columns used as model inputs
 STAT_COLUMNS = [
@@ -132,7 +132,8 @@ def _persist_results(session, players, season: str, league: str) -> dict:
         age = age_from_dob(p.get("date_of_birth"))
         ga = game_ability.get(pid, {})
         ability_val = ability_rating(r["rating"], ga.get("ability"))
-        potential_val = potential_rating(ga.get("potential"), r["rating"], age)
+        base_potential_val = base_potential(ga.get("potential"))
+        potential_val = development_score(base_potential_val, age)
 
         mv = compute_market_value({
             "rating": r["rating"], "ability": ability_val, "potential": potential_val,
@@ -162,6 +163,7 @@ def _persist_results(session, players, season: str, league: str) -> dict:
             confidence=r["confidence"],
             ability_score=ability_val,
             potential_score=potential_val,
+            base_potential_score=base_potential_val,
             calculation_version=RATING_VERSION,
         ))
         n_ratings += 1

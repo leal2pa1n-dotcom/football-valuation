@@ -17,3 +17,6 @@ data/statsbomb/
 # OS
 .DS_Store
 Thumbs.db
+
+# local tools (gh CLI portable download)
+tools/
