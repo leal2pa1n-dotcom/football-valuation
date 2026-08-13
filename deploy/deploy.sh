@@ -41,7 +41,9 @@ apt-get install -y python3 python3-venv python3-pip python3-dev \
 
 # ── 2. 拉取项目 ──────────────────────────────────────────────────────────────
 log "2/6 拉取项目代码 ..."
-if [[ -d "$APP_DIR/.git" ]]; then
+if [[ -f "$APP_DIR/config/leagues.json" ]]; then
+    echo "  代码已存在，跳过 clone ..."
+elif [[ -d "$APP_DIR/.git" ]]; then
     echo "  已存在，执行 git pull ..."
     (cd "$APP_DIR" && git pull || true)
 else
@@ -56,8 +58,10 @@ cd "$APP_DIR"
 # ── 3. 虚拟环境 + 依赖 ───────────────────────────────────────────────────────
 log "3/6 创建虚拟环境并安装依赖 ..."
 $PYTHON_BIN -m venv .venv
-.venv/bin/pip install --upgrade pip
-.venv/bin/pip install -r requirements.txt
+# 国内服务器用清华镜像，避免直连 PyPI 超时
+PIP_MIRROR="https://pypi.tuna.tsinghua.edu.cn/simple"
+.venv/bin/pip install -i "$PIP_MIRROR" --upgrade pip
+.venv/bin/pip install -i "$PIP_MIRROR" -r requirements.txt
 
 # ── 4. PostgreSQL 数据库 + 用户 ──────────────────────────────────────────────
 log "4/6 配置 PostgreSQL 数据库 ..."
