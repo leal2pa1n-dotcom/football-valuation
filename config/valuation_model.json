@@ -1,0 +1,26 @@
+{
+  "trained_at": "2026-08-13",
+  "n_samples": 209,
+  "r2": 0.294,
+  "rmse_log": 0.7175,
+  "features": [
+    "intercept",
+    "rating",
+    "age",
+    "age_sq",
+    "pos_GK",
+    "pos_DEF",
+    "pos_MID",
+    "pos_FWD"
+  ],
+  "coefficients": [
+    2.496746,
+    0.025973,
+    0.968007,
+    -0.018497,
+    0.303029,
+    0.60339,
+    0.910922,
+    0.679405
+  ]
+}

@@ -1,0 +1,27 @@
+# Football Player Valuation Database — dependencies
+# Python 3.11+
+
+# Web framework
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+
+# Database
+sqlalchemy>=2.0.25
+psycopg[binary]>=3.1.18          # PostgreSQL driver (psycopg3)
+alembic>=1.13.1                  # migrations (optional but recommended)
+
+# Config
+python-dotenv>=1.0.1
+
+# HTTP
+httpx>=0.27.0
+
+# Scheduling
+apscheduler>=3.10.4
+
+# Data validation (pydantic ships with fastapi, pinned here for clarity)
+pydantic>=2.6.0
+
+# Optional: pandas for CSV import of CIES/KPMG valuation data
+pandas>=2.2.0
+openpyxl>=3.1.2                  # read Excel valuation reports

@@ -1,0 +1,70 @@
+{
+  "description": "Data source registry. priority = fetch order; required = pipeline depends on it. SofaScore (403 WAF) and FotMob (404 API shut down) are OPTIONAL — never required.",
+  "sources": {
+    "fpl": {
+      "priority": 1,
+      "required": true,
+      "type": "official_api",
+      "base_url": "https://fantasy.premierleague.com/api",
+      "season": "25/26",
+      "note": "free, current season, goals/xg/assists/xa/ICT/recoveries/clearances"
+    },
+    "statsbomb": {
+      "priority": 3,
+      "required": true,
+      "type": "open_data",
+      "base_url": "https://cdn.jsdelivr.net/gh/statsbomb/open-data@master/data",
+      "note": "event-level: progressive/dribbles/aerial/pressure/interceptions (selected comps only)"
+    },
+    "fbref": {
+      "priority": 2,
+      "required": false,
+      "type": "html_csv",
+      "base_url": "https://fbref.com",
+      "note": "Cloudflare-gated — manual CSV export to data/fbref/"
+    },
+    "fotmob": {
+      "priority": 5,
+      "required": false,
+      "type": "unofficial_api",
+      "base_url": "https://data.fotmob.com",
+      "note": "stats leaderboards (appearances + match rating); main API 404 but data.fotmob.com works"
+    },
+    "sofascore": {
+      "priority": 3,
+      "required": false,
+      "enabled": false,
+      "type": "unofficial_api",
+      "base_url": "https://api.sofascore.com/api/v1",
+      "note": "currently 403 WAF — optional, never required"
+    },
+    "api_football": {
+      "priority": 4,
+      "required": false,
+      "type": "official_api",
+      "base_url": "https://v3.football.api-sports.io",
+      "note": "free tier 2022-2024 only"
+    },
+    "sportmonks": {
+      "priority": 2,
+      "required": false,
+      "type": "official_api",
+      "base_url": "https://api.sportmonks.com/v3/football",
+      "note": "broad multi-league/multi-season coverage — token required (SPORTMONKS_API_TOKEN)"
+    },
+    "fm": {
+      "priority": 10,
+      "required": false,
+      "type": "static_import",
+      "base_url": "",
+      "note": "Football Manager community export (爆棚) — offline static import (CA/PA 1-200)"
+    },
+    "sofifa": {
+      "priority": 10,
+      "required": false,
+      "type": "static_import",
+      "base_url": "",
+      "note": "EA FC (Sofifa) attributes — offline static import, optional (Cloudflare-gated site)"
+    }
+  }
+}

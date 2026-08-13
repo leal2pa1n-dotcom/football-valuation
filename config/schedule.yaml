@@ -1,0 +1,19 @@
+# Scheduler configuration (Phase 14) — read by scheduler.loader.
+# Each job maps a `function` name (in scheduler.jobs) to a cron trigger.
+timezone: local
+
+jobs:
+  - id: daily_update
+    name: Daily rating update
+    function: daily_update
+    trigger: cron
+    hour: 6
+    minute: 15
+
+  - id: weekly_full_update
+    name: Weekly full update (ingest + rate + coverage report)
+    function: weekly_full_update
+    trigger: cron
+    day_of_week: sun
+    hour: 7
+    minute: 15

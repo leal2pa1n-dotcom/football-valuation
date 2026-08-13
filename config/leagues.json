@@ -1,0 +1,610 @@
+{
+  "description": "League Registry (LEAGUE_REGISTRY_SPEC.md). Self-maintained league hierarchy — providers fill it, never define it.",
+  "leagues": [
+    {
+      "code": "ENG_PL_1",
+      "official_name": "Premier League",
+      "country_code": "ENG",
+      "pyramid_level": 1,
+      "coverage_priority": "A",
+      "providers": {
+        "api_football": 39
+      },
+      "verify": false
+    },
+    {
+      "code": "ENG_CH_2",
+      "official_name": "Championship",
+      "country_code": "ENG",
+      "pyramid_level": 2,
+      "coverage_priority": "A",
+      "providers": {
+        "api_football": 40
+      },
+      "verify": false
+    },
+    {
+      "code": "ENG_L1_3",
+      "official_name": "League One",
+      "country_code": "ENG",
+      "pyramid_level": 3,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 41
+      },
+      "verify": false
+    },
+    {
+      "code": "ENG_L2_4",
+      "official_name": "League Two",
+      "country_code": "ENG",
+      "pyramid_level": 4,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 42
+      },
+      "verify": false
+    },
+    {
+      "code": "ENG_NL_5",
+      "official_name": "National League",
+      "country_code": "ENG",
+      "pyramid_level": 5,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 43
+      },
+      "verify": false
+    },
+    {
+      "code": "FRA_L1_1",
+      "official_name": "Ligue 1",
+      "country_code": "FRA",
+      "pyramid_level": 1,
+      "coverage_priority": "A",
+      "providers": {
+        "api_football": 61
+      },
+      "verify": false
+    },
+    {
+      "code": "FRA_L2_2",
+      "official_name": "Ligue 2",
+      "country_code": "FRA",
+      "pyramid_level": 2,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 62
+      },
+      "verify": false
+    },
+    {
+      "code": "FRA_NAT_3",
+      "official_name": "National",
+      "country_code": "FRA",
+      "pyramid_level": 3,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 63
+      },
+      "verify": false
+    },
+    {
+      "code": "ITA_SA_1",
+      "official_name": "Serie A",
+      "country_code": "ITA",
+      "pyramid_level": 1,
+      "coverage_priority": "A",
+      "providers": {
+        "api_football": 135
+      },
+      "verify": false
+    },
+    {
+      "code": "ITA_SB_2",
+      "official_name": "Serie B",
+      "country_code": "ITA",
+      "pyramid_level": 2,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 136
+      },
+      "verify": false
+    },
+    {
+      "code": "ITA_SC_3",
+      "official_name": "Serie C",
+      "country_code": "ITA",
+      "pyramid_level": 3,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 137
+      },
+      "verify": true
+    },
+    {
+      "code": "ESP_LL_1",
+      "official_name": "La Liga",
+      "country_code": "ESP",
+      "pyramid_level": 1,
+      "coverage_priority": "A",
+      "providers": {
+        "api_football": 140
+      },
+      "verify": false
+    },
+    {
+      "code": "ESP_SD_2",
+      "official_name": "Segunda Division",
+      "country_code": "ESP",
+      "pyramid_level": 2,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 141
+      },
+      "verify": false
+    },
+    {
+      "code": "ESP_PR_3",
+      "official_name": "Primera RFEF",
+      "country_code": "ESP",
+      "pyramid_level": 3,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 435
+      },
+      "verify": true
+    },
+    {
+      "code": "GER_BL_1",
+      "official_name": "Bundesliga",
+      "country_code": "GER",
+      "pyramid_level": 1,
+      "coverage_priority": "A",
+      "providers": {
+        "api_football": 78
+      },
+      "verify": false
+    },
+    {
+      "code": "GER_B2_2",
+      "official_name": "2. Bundesliga",
+      "country_code": "GER",
+      "pyramid_level": 2,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 79
+      },
+      "verify": false
+    },
+    {
+      "code": "GER_3L_3",
+      "official_name": "3. Liga",
+      "country_code": "GER",
+      "pyramid_level": 3,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 80
+      },
+      "verify": false
+    },
+    {
+      "code": "NED_ED_1",
+      "official_name": "Eredivisie",
+      "country_code": "NED",
+      "pyramid_level": 1,
+      "coverage_priority": "A",
+      "providers": {
+        "api_football": 88
+      },
+      "verify": false
+    },
+    {
+      "code": "NED_E1_2",
+      "official_name": "Eerste Divisie",
+      "country_code": "NED",
+      "pyramid_level": 2,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 89
+      },
+      "verify": false
+    },
+    {
+      "code": "POR_PL_1",
+      "official_name": "Primeira Liga",
+      "country_code": "POR",
+      "pyramid_level": 1,
+      "coverage_priority": "A",
+      "providers": {
+        "api_football": 94
+      },
+      "verify": false
+    },
+    {
+      "code": "POR_SL_2",
+      "official_name": "Segunda Liga",
+      "country_code": "POR",
+      "pyramid_level": 2,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 95
+      },
+      "verify": false
+    },
+    {
+      "code": "BEL_JPL_1",
+      "official_name": "Jupiler Pro League",
+      "country_code": "BEL",
+      "pyramid_level": 1,
+      "coverage_priority": "A",
+      "providers": {
+        "api_football": 144
+      },
+      "verify": false
+    },
+    {
+      "code": "BEL_CPL_2",
+      "official_name": "Challenger Pro League",
+      "country_code": "BEL",
+      "pyramid_level": 2,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 145
+      },
+      "verify": false
+    },
+    {
+      "code": "TUR_SL_1",
+      "official_name": "Super Lig",
+      "country_code": "TUR",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 203
+      },
+      "verify": false
+    },
+    {
+      "code": "GRE_SL_1",
+      "official_name": "Super League",
+      "country_code": "GRE",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 197
+      },
+      "verify": false
+    },
+    {
+      "code": "RUS_PL_1",
+      "official_name": "Premier League",
+      "country_code": "RUS",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 235
+      },
+      "verify": false
+    },
+    {
+      "code": "SCO_SP_1",
+      "official_name": "Premiership",
+      "country_code": "SCO",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 179
+      },
+      "verify": false
+    },
+    {
+      "code": "DEN_SUP_1",
+      "official_name": "Superliga",
+      "country_code": "DEN",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 119
+      },
+      "verify": false
+    },
+    {
+      "code": "NOR_ELI_1",
+      "official_name": "Eliteserien",
+      "country_code": "NOR",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 103
+      },
+      "verify": false
+    },
+    {
+      "code": "SWE_ALL_1",
+      "official_name": "Allsvenskan",
+      "country_code": "SWE",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 113
+      },
+      "verify": false
+    },
+    {
+      "code": "POL_EK_1",
+      "official_name": "Ekstraklasa",
+      "country_code": "POL",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 106
+      },
+      "verify": false
+    },
+    {
+      "code": "SUI_SL_1",
+      "official_name": "Super League",
+      "country_code": "SUI",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 207
+      },
+      "verify": false
+    },
+    {
+      "code": "AUT_BL_1",
+      "official_name": "Bundesliga",
+      "country_code": "AUT",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 218
+      },
+      "verify": false
+    },
+    {
+      "code": "CZE_FL_1",
+      "official_name": "Fortuna Liga",
+      "country_code": "CZE",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 345
+      },
+      "verify": true
+    },
+    {
+      "code": "UKR_PL_1",
+      "official_name": "Premier League",
+      "country_code": "UKR",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 333
+      },
+      "verify": true
+    },
+    {
+      "code": "SRB_SL_1",
+      "official_name": "Super Liga",
+      "country_code": "SRB",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 286
+      },
+      "verify": true
+    },
+    {
+      "code": "ROU_L1_1",
+      "official_name": "Liga I",
+      "country_code": "ROU",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 283
+      },
+      "verify": true
+    },
+    {
+      "code": "CRO_HNL_1",
+      "official_name": "HNL",
+      "country_code": "CRO",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 210
+      },
+      "verify": true
+    },
+    {
+      "code": "CHN_SL_1",
+      "official_name": "Super League",
+      "country_code": "CHN",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 169
+      },
+      "verify": false
+    },
+    {
+      "code": "CHN_L1_2",
+      "official_name": "League One",
+      "country_code": "CHN",
+      "pyramid_level": 2,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 170
+      },
+      "verify": false
+    },
+    {
+      "code": "JPN_J1_1",
+      "official_name": "J1 League",
+      "country_code": "JPN",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 98
+      },
+      "verify": false
+    },
+    {
+      "code": "JPN_J2_2",
+      "official_name": "J2 League",
+      "country_code": "JPN",
+      "pyramid_level": 2,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 99
+      },
+      "verify": false
+    },
+    {
+      "code": "KOR_K1_1",
+      "official_name": "K League 1",
+      "country_code": "KOR",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 292
+      },
+      "verify": false
+    },
+    {
+      "code": "KOR_K2_2",
+      "official_name": "K League 2",
+      "country_code": "KOR",
+      "pyramid_level": 2,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 293
+      },
+      "verify": false
+    },
+    {
+      "code": "ARG_LP_1",
+      "official_name": "Liga Profesional",
+      "country_code": "ARG",
+      "pyramid_level": 1,
+      "coverage_priority": "A",
+      "providers": {
+        "api_football": 128
+      },
+      "verify": false
+    },
+    {
+      "code": "ARG_PN_2",
+      "official_name": "Primera Nacional",
+      "country_code": "ARG",
+      "pyramid_level": 2,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 129
+      },
+      "verify": false
+    },
+    {
+      "code": "URU_PD_1",
+      "official_name": "Primera Division",
+      "country_code": "URU",
+      "pyramid_level": 1,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 268
+      },
+      "verify": false
+    },
+    {
+      "code": "URU_SD_2",
+      "official_name": "Segunda Division",
+      "country_code": "URU",
+      "pyramid_level": 2,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 269
+      },
+      "verify": false
+    },
+    {
+      "code": "BRA_SA_1",
+      "official_name": "Serie A",
+      "country_code": "BRA",
+      "pyramid_level": 1,
+      "coverage_priority": "A",
+      "providers": {
+        "api_football": 71
+      },
+      "verify": false
+    },
+    {
+      "code": "BRA_SB_2",
+      "official_name": "Serie B",
+      "country_code": "BRA",
+      "pyramid_level": 2,
+      "coverage_priority": "B",
+      "providers": {
+        "api_football": 72
+      },
+      "verify": false
+    },
+    {
+      "code": "COL_PA_1",
+      "official_name": "Primera A",
+      "country_code": "COL",
+      "pyramid_level": 1,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 239
+      },
+      "verify": false
+    },
+    {
+      "code": "CHI_PD_1",
+      "official_name": "Primera Division",
+      "country_code": "CHI",
+      "pyramid_level": 1,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 265
+      },
+      "verify": false
+    },
+    {
+      "code": "ECU_SA_1",
+      "official_name": "Serie A",
+      "country_code": "ECU",
+      "pyramid_level": 1,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 242
+      },
+      "verify": false
+    },
+    {
+      "code": "PAR_PD_1",
+      "official_name": "Primera Division",
+      "country_code": "PAR",
+      "pyramid_level": 1,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 250
+      },
+      "verify": false
+    },
+    {
+      "code": "PER_L1_1",
+      "official_name": "Liga 1",
+      "country_code": "PER",
+      "pyramid_level": 1,
+      "coverage_priority": "C",
+      "providers": {
+        "api_football": 281
+      },
+      "verify": false
+    }
+  ]
+}

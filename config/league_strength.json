@@ -1,0 +1,18 @@
+{
+  "description": "League strength multipliers for cross-league comparison. Values are editable defaults — in production these should be computed dynamically from UEFA coefficients / Elo. A Premier League player rating is scaled by league_strength when compared against other leagues.",
+  "leagues": {
+    "Premier League": 1.00,
+    "La Liga": 0.98,
+    "Serie A": 0.97,
+    "Bundesliga": 0.97,
+    "Ligue 1": 0.94,
+    "Eredivisie": 0.85,
+    "Primeira Liga": 0.84,
+    "Belgian Pro League": 0.80,
+    "Championship": 0.72,
+    "Scottish Premiership": 0.65,
+    "Super Lig": 0.72,
+    "Russian Premier League": 0.70
+  },
+  "default": 0.85
+}

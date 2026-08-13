@@ -1,0 +1,24 @@
+{
+  "description": "Position classification (broad → specific) and role taxonomy for the rating model.",
+  "broad_to_specific": {
+    "GK": ["GK"],
+    "DEF": ["CB", "LCB", "RCB", "LB", "RB", "LWB", "RWB"],
+    "MID": ["DM", "CM", "CAM", "LM", "RM"],
+    "FWD": ["ST", "CF", "LW", "RW", "SS"]
+  },
+  "roles": {
+    "ST": ["Poacher", "Complete Forward", "Target Man", "Pressing Forward"],
+    "CF": ["False Nine", "Deep-Lying Forward", "Advanced Forward"],
+    "LW": ["Inverted Winger", "Traditional Winger", "Inside Forward"],
+    "RW": ["Inverted Winger", "Traditional Winger", "Inside Forward"],
+    "CAM": ["Advanced Playmaker", "Shadow Striker", "Trequartista"],
+    "CM": ["Box-to-Box", "Deep-Lying Playmaker", "Mezzala", "Central Midfielder"],
+    "DM": ["Destroyer", "Anchor", "Deep-Lying Playmaker", "Regista"],
+    "LB": ["Full-Back", "Wing-Back", "Inverted Full-Back"],
+    "RB": ["Full-Back", "Wing-Back", "Inverted Full-Back"],
+    "LWB": ["Wing-Back", "Attacking Wing-Back"],
+    "RWB": ["Wing-Back", "Attacking Wing-Back"],
+    "CB": ["Stopper", "Ball Playing Defender", "Cover", "Sweeper Keeper"],
+    "GK": ["Sweeper Keeper", "Shot Stopper", "Traditional Goalkeeper"]
+  }
+}

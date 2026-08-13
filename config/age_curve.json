@@ -1,0 +1,17 @@
+{
+  "description": "Age multiplier for market value. Multiplier > 1 boosts value (development upside), < 1 depreciates (aging). Ages are inclusive bounds.",
+  "curve": [
+    {"min_age": 16, "max_age": 17, "multiplier": 0.90, "label": "Youth prospect"},
+    {"min_age": 18, "max_age": 19, "multiplier": 1.05, "label": "Breakthrough"},
+    {"min_age": 20, "max_age": 21, "multiplier": 1.25, "label": "High potential"},
+    {"min_age": 22, "max_age": 23, "multiplier": 1.35, "label": "Peak development"},
+    {"min_age": 24, "max_age": 24, "multiplier": 1.30, "label": "Approaching prime"},
+    {"min_age": 25, "max_age": 26, "multiplier": 1.20, "label": "Prime"},
+    {"min_age": 27, "max_age": 28, "multiplier": 1.10, "label": "Peak prime"},
+    {"min_age": 29, "max_age": 30, "multiplier": 0.95, "label": "Late prime"},
+    {"min_age": 31, "max_age": 32, "multiplier": 0.75, "label": "Small depreciation"},
+    {"min_age": 33, "max_age": 34, "multiplier": 0.55, "label": "Decline"},
+    {"min_age": 35, "max_age": 120, "multiplier": 0.35, "label": "Veteran"}
+  ],
+  "default": 1.0
+}

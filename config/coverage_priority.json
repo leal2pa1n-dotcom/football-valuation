@@ -1,0 +1,21 @@
+{
+  "description": "Coverage tiers (LEAGUE_REGISTRY_SPEC.md §3). Each tier defines what data to collect + how many metrics count as full coverage + the ranking-eligibility threshold. Not the same as pyramid_level — a 5th-tier league can still be ranked if it meets its (lower) bar.",
+  "A": {
+    "label": "Full",
+    "contents": ["performance", "advanced_stats", "fm", "sofifa", "market_value", "transfer_history"],
+    "required_metrics": 50,
+    "ranking_threshold": 0.80
+  },
+  "B": {
+    "label": "Standard",
+    "contents": ["performance", "basic_stats", "fm", "sofifa", "market_value"],
+    "required_metrics": 30,
+    "ranking_threshold": 0.60
+  },
+  "C": {
+    "label": "Basic",
+    "contents": ["identity", "club", "competition", "minutes", "goals", "assists", "fm", "sofifa"],
+    "required_metrics": 15,
+    "ranking_threshold": 0.60
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "description": "Per-metric source priority chain (first available source wins). This drives the DIRECT → DERIVED → ALTERNATIVE_PROVIDER → PROXY → MISSING fallback in the rating engine.",
+  "metrics": {
+    "aerial_duels_won": {
+      "dimension": "AERIAL",
+      "sources": ["statsbomb", "fotmob", "fbref"]
+    },
+    "take_ons": {
+      "dimension": "DRIBBLING",
+      "sources": ["statsbomb", "fotmob", "fbref"]
+    },
+    "pressures": {
+      "dimension": "PRESSING_PROXY",
+      "sources": ["statsbomb", "proxy"]
+    },
+    "pass_completion": {
+      "dimension": "BALL_CONTROL",
+      "sources": ["fbref", "fotmob", "statsbomb", "self"]
+    },
+    "progressive_passes": {
+      "dimension": "PROGRESSION",
+      "sources": ["statsbomb", "fbref"]
+    },
+    "progressive_carries": {
+      "dimension": "PROGRESSION",
+      "sources": ["statsbomb", "fbref"]
+    },
+    "interceptions": {
+      "dimension": "DEFENDING",
+      "sources": ["fbref", "statsbomb", "fotmob"]
+    },
+    "blocks": {
+      "dimension": "DEFENDING",
+      "sources": ["fbref", "statsbomb"]
+    },
+    "clearances": {
+      "dimension": "DEFENDING",
+      "sources": ["fbref", "statsbomb"]
+    },
+    "shots": {
+      "dimension": "SCORING",
+      "sources": ["fbref", "statsbomb", "fotmob"]
+    },
+    "shots_on_target": {
+      "dimension": "SCORING",
+      "sources": ["fbref", "statsbomb", "fotmob"]
+    },
+    "key_passes": {
+      "dimension": "CREATING",
+      "sources": ["fbref", "statsbomb", "fotmob"]
+    }
+  }
+}

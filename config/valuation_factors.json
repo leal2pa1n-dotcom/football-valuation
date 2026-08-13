@@ -1,0 +1,35 @@
+{
+  "description": "Non-performance valuation factors (Phase 11): contract-length and international-level multipliers, plus the rating blend (Phase 19) that folds performance/ability/potential into one valuation rating. The market value model multiplies its rating-derived base value by these independent factors, so it no longer depends on the rating alone.",
+  "rating_blend": {
+    "performance": 0.5,
+    "ability": 0.3,
+    "potential": 0.2
+  },
+  "contract_years": [
+    {"max_years": 0, "multiplier": 0.60},
+    {"max_years": 1, "multiplier": 0.75},
+    {"max_years": 2, "multiplier": 0.90},
+    {"max_years": 3, "multiplier": 1.00},
+    {"max_years": 99, "multiplier": 1.05}
+  ],
+  "minutes_factors": [
+    {"max_minutes": 450, "multiplier": 0.80},
+    {"max_minutes": 900, "multiplier": 0.90},
+    {"max_minutes": 2000, "multiplier": 1.00},
+    {"max_minutes": 99999, "multiplier": 1.05}
+  ],
+  "club_levels": {
+    "default": 1.0,
+    "clubs": {
+      "Man City": 1.20, "Arsenal": 1.15, "Liverpool": 1.20, "Chelsea": 1.10,
+      "Man Utd": 1.10, "Spurs": 1.05, "Newcastle": 1.05
+    }
+  },
+  "international_tiers": {
+    "1": {"multiplier": 1.10, "nationalities": ["Brazil", "Argentina", "France", "England", "Spain", "Portugal", "Germany", "Netherlands"]},
+    "2": {"multiplier": 1.05, "nationalities": ["Belgium", "Croatia", "Uruguay", "Italy", "Colombia", "Morocco", "Denmark", "Switzerland"]},
+    "3": {"multiplier": 1.00, "nationalities": []},
+    "4": {"multiplier": 0.97, "nationalities": []},
+    "5": {"multiplier": 0.94, "nationalities": []}
+  }
+}

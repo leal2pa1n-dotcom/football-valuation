@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets / env
+.env
+
+# Playwright / browser temp dirs
+userdir_*/
+
+# Large re-downloadable sample data (StatsBomb Open Data events)
+data/statsbomb/
+
+# OS
+.DS_Store
+Thumbs.db

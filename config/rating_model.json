@@ -1,0 +1,23 @@
+{
+  "description": "Three-rating fusion model (spec §19): Ability = Performance + game(FM/Sofifa); Potential = game potential + performance trajectory, adjusted by age. All weights configurable, not hardcoded.",
+  "ability": {
+    "performance": 0.5,
+    "game": 0.5
+  },
+  "game_blend": {
+    "fm": 0.6,
+    "sofifa": 0.4
+  },
+  "potential": {
+    "game_potential": 0.6,
+    "performance_trajectory": 0.4
+  },
+  "min_coverage": 0.6,
+  "age_potential_curve": [
+    {"max_age": 20, "multiplier": 1.12},
+    {"max_age": 23, "multiplier": 1.06},
+    {"max_age": 26, "multiplier": 1.00},
+    {"max_age": 29, "multiplier": 0.95},
+    {"max_age": 99, "multiplier": 0.88}
+  ]
+}

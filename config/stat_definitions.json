@@ -1,0 +1,220 @@
+{
+  "version": "2.0",
+  "description": "100-field stat spec. Each field has a source_type (DIRECT/DERIVED/PROXY/MISSING), source (api/statsbomb/self), formula, and dimension. Missing fields must NOT be filled with 0 — weights are renormalized.",
+  "source_priority": ["DIRECT", "STATSBOMB", "DERIVED", "PROXY", "MISSING"],
+  "field_status": {
+    "DIRECT": "数据源直接提供",
+    "DERIVED": "从可靠底层数据计算",
+    "PROXY": "代理变量",
+    "MISSING": "没有数据"
+  },
+  "dimensions": {
+    "SCORING": {
+      "label_zh": "终结能力",
+      "fields": [
+        {"id": 1,  "name": "goals",                  "type": "DIRECT",  "source": "api",       "formula": "Goals"},
+        {"id": 2,  "name": "non_penalty_goals",      "type": "DERIVED", "source": "self",      "formula": "Goals - Penalty Goals"},
+        {"id": 3,  "name": "goals_per90",            "type": "DERIVED", "source": "self",      "formula": "Goals / Minutes * 90"},
+        {"id": 4,  "name": "np_goals_per90",         "type": "DERIVED", "source": "self",      "formula": "NPG / Minutes * 90"},
+        {"id": 5,  "name": "xg",                     "type": "DIRECT",  "source": "api/statsbomb", "formula": "API xG or SB shot xG"},
+        {"id": 6,  "name": "np_xg",                  "type": "DERIVED", "source": "self",      "formula": "xG - Penalty xG"},
+        {"id": 7,  "name": "xg_per90",               "type": "DERIVED", "source": "self",      "formula": "xG / Minutes * 90"},
+        {"id": 8,  "name": "shots",                  "type": "DIRECT",  "source": "api/statsbomb", "formula": "Shot event count"},
+        {"id": 9,  "name": "shots_per90",            "type": "DERIVED", "source": "self",      "formula": "Shots / 90"},
+        {"id": 10, "name": "shots_on_target_per90",  "type": "DERIVED", "source": "api/statsbomb", "formula": "SoT / 90"},
+        {"id": 11, "name": "finishing_delta",        "type": "DERIVED", "source": "self",      "formula": "Goals - xG"},
+        {"id": 12, "name": "touches_in_box_per90",   "type": "DERIVED", "source": "statsbomb", "formula": "Box touches / 90"}
+      ],
+      "score_weights": [
+        {"field": "np_goals_per90", "weight": 0.22},
+        {"field": "np_xg_per90", "weight": 0.18},
+        {"field": "threat", "weight": 0.15},
+        {"field": "shots_per90", "weight": 0.10},
+        {"field": "shots_on_target_per90", "weight": 0.10},
+        {"field": "finishing_delta", "weight": 0.10},
+        {"field": "touches_in_box_per90", "weight": 0.15}
+      ]
+    },
+    "CREATING": {
+      "label_zh": "创造能力",
+      "fields": [
+        {"id": 13, "name": "assists",                  "type": "DIRECT",  "source": "api/statsbomb", "formula": "Assist"},
+        {"id": 14, "name": "assists_per90",            "type": "DERIVED", "source": "self",      "formula": "Assists / 90"},
+        {"id": 15, "name": "xg_assist",                "type": "DIRECT",  "source": "api/statsbomb", "formula": "xA"},
+        {"id": 16, "name": "xa_per90",                 "type": "DERIVED", "source": "self",      "formula": "xA / 90"},
+        {"id": 17, "name": "key_passes",               "type": "DIRECT",  "source": "api/statsbomb", "formula": "Key Pass"},
+        {"id": 18, "name": "key_passes_per90",         "type": "DERIVED", "source": "self",      "formula": "KP / 90"},
+        {"id": 19, "name": "shot_creating_actions",    "type": "DERIVED", "source": "statsbomb", "formula": "SCA"},
+        {"id": 20, "name": "sca_per90",                "type": "DERIVED", "source": "self",      "formula": "SCA / 90"},
+        {"id": 21, "name": "passes_into_penalty_area", "type": "DIRECT",  "source": "statsbomb", "formula": "Passes into box"},
+        {"id": 22, "name": "passes_into_box_per90",    "type": "DERIVED", "source": "self",      "formula": "/90"},
+        {"id": 23, "name": "through_balls",            "type": "DIRECT",  "source": "statsbomb/api", "formula": "直塞"},
+        {"id": 24, "name": "crosses_completed",        "type": "DIRECT",  "source": "api/statsbomb", "formula": "成功传中"},
+        {"id": 25, "name": "crosses_into_box",         "type": "DERIVED", "source": "statsbomb", "formula": "进入禁区传中"}
+      ],
+      "score_weights": [
+        {"field": "xa_per90", "weight": 0.22},
+        {"field": "key_passes_per90", "weight": 0.20},
+        {"field": "creativity", "weight": 0.15},
+        {"field": "sca_per90", "weight": 0.13},
+        {"field": "assists_per90", "weight": 0.10},
+        {"field": "passes_into_box_per90", "weight": 0.10},
+        {"field": "through_balls_per90", "weight": 0.10}
+      ]
+    },
+    "PROGRESSION": {
+      "label_zh": "推进能力",
+      "fields": [
+        {"id": 26, "name": "progressive_passes",              "type": "DIRECT",  "source": "statsbomb/api", "formula": "推进传球"},
+        {"id": 27, "name": "progressive_passes_per90",        "type": "DERIVED", "source": "self", "formula": "/90"},
+        {"id": 28, "name": "progressive_carries",             "type": "DIRECT",  "source": "statsbomb", "formula": "推进带球"},
+        {"id": 29, "name": "progressive_carries_per90",       "type": "DERIVED", "source": "self", "formula": "/90"},
+        {"id": 30, "name": "progressive_pass_distance",       "type": "DERIVED", "source": "statsbomb", "formula": "推进传球距离"},
+        {"id": 31, "name": "progressive_carry_distance",      "type": "DERIVED", "source": "statsbomb", "formula": "推进带球距离"},
+        {"id": 32, "name": "progressive_distance_per90",      "type": "DERIVED", "source": "self", "formula": "推进距离 / 90"},
+        {"id": 33, "name": "passes_into_final_third",         "type": "DIRECT",  "source": "statsbomb/api", "formula": "传入进攻三区"},
+        {"id": 34, "name": "passes_into_final_third_per90",   "type": "DERIVED", "source": "self", "formula": "/90"},
+        {"id": 35, "name": "carries_into_final_third",        "type": "DIRECT",  "source": "statsbomb", "formula": "带球入进攻三区"},
+        {"id": 36, "name": "carries_into_final_third_per90",  "type": "DERIVED", "source": "self", "formula": "/90"},
+        {"id": 37, "name": "carries_into_box",                "type": "DIRECT",  "source": "statsbomb", "formula": "带球入禁区"},
+        {"id": 38, "name": "carries_into_box_per90",          "type": "DERIVED", "source": "self", "formula": "/90"}
+      ],
+      "score_weights": [
+        {"field": "progressive_passes_per90", "weight": 0.25},
+        {"field": "progressive_carries_per90", "weight": 0.25},
+        {"field": "influence", "weight": 0.20},
+        {"field": "passes_into_final_third_per90", "weight": 0.15},
+        {"field": "carries_into_final_third_per90", "weight": 0.15}
+      ]
+    },
+    "BALL_CONTROL": {
+      "label_zh": "控球/球权处理",
+      "fields": [
+        {"id": 39, "name": "passes_attempted",                "type": "DIRECT",  "source": "api/statsbomb", "formula": "传球尝试"},
+        {"id": 40, "name": "passes_completed",                "type": "DIRECT",  "source": "api/statsbomb", "formula": "传球成功"},
+        {"id": 41, "name": "pass_completion_pct",             "type": "DERIVED", "source": "self", "formula": "成功/尝试"},
+        {"id": 42, "name": "passes_under_pressure",           "type": "DIRECT",  "source": "statsbomb", "formula": "受压传球"},
+        {"id": 43, "name": "pass_completion_under_pressure_pct", "type": "DERIVED", "source": "statsbomb/self", "formula": "受压传球成功率"},
+        {"id": 44, "name": "miscontrols",                      "type": "DIRECT",  "source": "statsbomb/api", "formula": "停球失误"},
+        {"id": 45, "name": "miscontrols_per90",                "type": "DERIVED", "source": "self", "formula": "/90"},
+        {"id": 46, "name": "dispossessed",                     "type": "DIRECT",  "source": "statsbomb/api", "formula": "被抢断"},
+        {"id": 47, "name": "dispossessed_per90",               "type": "DERIVED", "source": "self", "formula": "/90"},
+        {"id": 48, "name": "turnovers",                        "type": "DERIVED", "source": "statsbomb/self", "formula": "失误丢失球权"},
+        {"id": 49, "name": "turnovers_per90",                  "type": "DERIVED", "source": "self", "formula": "/90"},
+        {"id": 50, "name": "successful_carries",               "type": "DIRECT",  "source": "statsbomb", "formula": "成功带球"},
+        {"id": 51, "name": "ball_retention_rate",              "type": "DERIVED", "source": "self", "formula": "球权保持率"}
+      ],
+      "score_weights": [
+        {"field": "pass_completion_pct", "weight": 0.20},
+        {"field": "pass_completion_under_pressure_pct", "weight": 0.20},
+        {"field": "ball_retention_rate", "weight": 0.15},
+        {"field": "successful_carries_per90", "weight": 0.15},
+        {"field": "miscontrols_avoidance", "weight": 0.10},
+        {"field": "dispossessed_avoidance", "weight": 0.10},
+        {"field": "turnover_avoidance", "weight": 0.10}
+      ]
+    },
+    "DRIBBLING": {
+      "label_zh": "盘带能力",
+      "fields": [
+        {"id": 52, "name": "dribble_attempts",            "type": "DIRECT",  "source": "statsbomb", "formula": "盘带尝试"},
+        {"id": 53, "name": "successful_dribbles",         "type": "DIRECT",  "source": "statsbomb", "formula": "成功盘带"},
+        {"id": 54, "name": "dribble_success_pct",         "type": "DERIVED", "source": "self", "formula": "成功/尝试"},
+        {"id": 55, "name": "dribbles_per90",              "type": "DERIVED", "source": "self", "formula": "盘带 / 90"},
+        {"id": 56, "name": "successful_dribbles_per90",   "type": "DERIVED", "source": "self", "formula": "成功盘带 / 90"},
+        {"id": 57, "name": "dribble_failed_per90",        "type": "DERIVED", "source": "self", "formula": "失败盘带 / 90"},
+        {"id": 58, "name": "progressive_carries_per90",   "type": "DERIVED", "source": "statsbomb/self", "formula": "推进带球 / 90"},
+        {"id": 59, "name": "carry_distance_per90",        "type": "DERIVED", "source": "statsbomb/self", "formula": "带球距离 / 90"},
+        {"id": 60, "name": "carries_into_final_third_per90", "type": "DERIVED", "source": "statsbomb/self", "formula": "/90"},
+        {"id": 61, "name": "carries_into_box_per90",      "type": "DERIVED", "source": "statsbomb/self", "formula": "/90"},
+        {"id": 62, "name": "carry_success_rate",          "type": "DERIVED", "source": "self", "formula": "带球成功率"},
+        {"id": 63, "name": "dribble_progression_value",   "type": "DERIVED", "source": "self", "formula": "盘带推进价值"}
+      ],
+      "score_weights": [
+        {"field": "successful_dribbles_per90", "weight": 0.30},
+        {"field": "dribble_success_pct", "weight": 0.20},
+        {"field": "progressive_carries_per90", "weight": 0.20},
+        {"field": "carry_distance_per90", "weight": 0.10},
+        {"field": "carries_into_final_third_per90", "weight": 0.10},
+        {"field": "carries_into_box_per90", "weight": 0.10}
+      ]
+    },
+    "DEFENDING": {
+      "label_zh": "防守",
+      "fields": [
+        {"id": 64, "name": "tackles",                    "type": "DIRECT",  "source": "api/statsbomb", "formula": "抢断"},
+        {"id": 65, "name": "tackles_won",                "type": "DIRECT",  "source": "api/statsbomb", "formula": "抢断成功"},
+        {"id": 66, "name": "tackle_success_pct",         "type": "DERIVED", "source": "self", "formula": "成功/尝试"},
+        {"id": 67, "name": "interceptions",              "type": "DIRECT",  "source": "api/statsbomb", "formula": "拦截"},
+        {"id": 68, "name": "interceptions_per90",        "type": "DERIVED", "source": "self", "formula": "/90"},
+        {"id": 69, "name": "blocks",                     "type": "DIRECT",  "source": "api/statsbomb", "formula": "封堵"},
+        {"id": 70, "name": "clearances",                 "type": "DIRECT",  "source": "api/statsbomb", "formula": "解围"},
+        {"id": 71, "name": "recoveries",                 "type": "DIRECT",  "source": "api/statsbomb", "formula": "夺回球权"},
+        {"id": 72, "name": "recoveries_per90",           "type": "DERIVED", "source": "self", "formula": "/90"},
+        {"id": 73, "name": "defensive_duels",            "type": "DIRECT",  "source": "statsbomb", "formula": "防守对抗"},
+        {"id": 74, "name": "defensive_duels_won",        "type": "DIRECT",  "source": "statsbomb", "formula": "防守对抗成功"},
+        {"id": 75, "name": "defensive_duel_win_pct",     "type": "DERIVED", "source": "self", "formula": "成功/总"},
+        {"id": 76, "name": "errors_leading_to_shot",     "type": "DIRECT",  "source": "api/statsbomb", "formula": "导致射门的失误"},
+        {"id": 77, "name": "errors_leading_to_goal",     "type": "DIRECT",  "source": "api/statsbomb", "formula": "导致丢球的失误"}
+      ],
+      "score_weights": [
+        {"field": "defensive_duel_win_pct", "weight": 0.20},
+        {"field": "interceptions_per90", "weight": 0.20},
+        {"field": "tackles_won_per90", "weight": 0.15},
+        {"field": "recoveries_per90", "weight": 0.15},
+        {"field": "blocks_per90", "weight": 0.10},
+        {"field": "clearances_per90", "weight": 0.10},
+        {"field": "errors_avoidance", "weight": 0.05},
+        {"field": "defensive_actions_per90", "weight": 0.05}
+      ]
+    },
+    "PRESSING_PROXY": {
+      "label_zh": "压迫（代理指标）",
+      "fields": [
+        {"id": 78, "name": "pressures",                    "type": "PROXY", "source": "statsbomb/api", "formula": "压迫事件（仅当数据源明确提供）"},
+        {"id": 79, "name": "pressures_per90",              "type": "DERIVED", "source": "self", "formula": "/90"},
+        {"id": 80, "name": "pressure_success",             "type": "PROXY", "source": "statsbomb/api", "formula": "压迫成功"},
+        {"id": 81, "name": "pressure_success_pct",         "type": "DERIVED", "source": "self", "formula": "成功/总"},
+        {"id": 82, "name": "counterpress_actions",         "type": "DIRECT", "source": "statsbomb", "formula": "反压迫行为"},
+        {"id": 83, "name": "counterpress_recoveries",      "type": "DERIVED", "source": "statsbomb/self", "formula": "反压迫夺回"},
+        {"id": 84, "name": "final_third_defensive_actions","type": "DIRECT", "source": "statsbomb", "formula": "前场防守行为"},
+        {"id": 85, "name": "final_third_recoveries",       "type": "DIRECT", "source": "statsbomb", "formula": "前场夺回"},
+        {"id": 86, "name": "possession_won_final_third",   "type": "DIRECT", "source": "statsbomb/api", "formula": "前场赢回球权"},
+        {"id": 87, "name": "defensive_actions_after_loss", "type": "DIRECT", "source": "statsbomb", "formula": "丢球后防守行为"},
+        {"id": 88, "name": "pressing_proxy_score",         "type": "DERIVED", "source": "self", "formula": "压迫代理分"}
+      ],
+      "score_weights": [
+        {"field": "counterpress_actions_per90", "weight": 0.20},
+        {"field": "final_third_recoveries_per90", "weight": 0.20},
+        {"field": "final_third_defensive_actions_per90", "weight": 0.20},
+        {"field": "possession_won_final_third_per90", "weight": 0.15},
+        {"field": "defensive_actions_after_loss_per90", "weight": 0.15},
+        {"field": "pressures_per90", "weight": 0.10}
+      ]
+    },
+    "AERIAL": {
+      "label_zh": "空中对抗",
+      "fields": [
+        {"id": 89,  "name": "aerial_duels",               "type": "DIRECT", "source": "statsbomb/api", "formula": "空中对抗"},
+        {"id": 90,  "name": "aerial_duels_won",           "type": "DIRECT", "source": "statsbomb/api", "formula": "空中对抗成功"},
+        {"id": 91,  "name": "aerial_duels_lost",          "type": "DERIVED", "source": "self", "formula": "总 - 成功"},
+        {"id": 92,  "name": "aerial_win_pct",             "type": "DERIVED", "source": "self", "formula": "成功/总"},
+        {"id": 93,  "name": "aerial_duels_per90",         "type": "DERIVED", "source": "self", "formula": "/90"},
+        {"id": 94,  "name": "aerial_wins_per90",          "type": "DERIVED", "source": "self", "formula": "/90"},
+        {"id": 95,  "name": "offensive_aerial_duels",     "type": "DIRECT", "source": "statsbomb", "formula": "进攻空中对抗"},
+        {"id": 96,  "name": "offensive_aerial_wins",      "type": "DIRECT", "source": "statsbomb", "formula": "进攻空中对抗成功"},
+        {"id": 97,  "name": "defensive_aerial_duels",     "type": "DIRECT", "source": "statsbomb", "formula": "防守空中对抗"},
+        {"id": 98,  "name": "defensive_aerial_wins",      "type": "DIRECT", "source": "statsbomb", "formula": "防守空中对抗成功"},
+        {"id": 99,  "name": "offensive_aerial_win_pct",   "type": "DERIVED", "source": "self", "formula": "进攻成功/总"},
+        {"id": 100, "name": "defensive_aerial_win_pct",   "type": "DERIVED", "source": "self", "formula": "防守成功/总"}
+      ],
+      "score_weights": [
+        {"field": "aerial_win_pct", "weight": 0.30},
+        {"field": "aerial_wins_per90", "weight": 0.25},
+        {"field": "aerial_duels_per90", "weight": 0.15},
+        {"field": "offensive_aerial_win_pct", "weight": 0.15},
+        {"field": "defensive_aerial_win_pct", "weight": 0.15}
+      ]
+    }
+  }
+}
