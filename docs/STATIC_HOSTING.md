@@ -8,7 +8,7 @@
 每次数据变化后重新生成：
 
 ```bash
-cd C:\Users\leal2\Desktop\EXPERI\football_valuation
+cd football-valuation
 python -m etl.export_static      # 生成 export.html（双击本地也能看）
 ```
 

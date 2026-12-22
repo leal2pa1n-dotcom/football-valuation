@@ -4,6 +4,8 @@
 
 核心设计：多数据源获取 → 数据血缘追踪 → 位置特定评分模型 → 身价模型 → 历史快照。
 
+[简体中文](#架构) | [English](#english)
+
 ## 架构
 
 ```
@@ -59,9 +61,11 @@
 
 ### 1. 安装 PostgreSQL
 
-已安装 PostgreSQL 17。默认连接：`localhost:5432`，user `postgres`，password `postgres`。
+安装 PostgreSQL 14 或更高版本（Windows 可用官方安装包；macOS 可用 `brew install postgresql@16`），创建数据库 `football_valuation`，并按实际环境在 `.env` 中填写连接信息（示例见 `.env.example`，其中的默认用户名/密码请务必修改）。
 
 ### 2. 安装依赖
+
+需要 Python 3.11+。
 
 ```bash
 pip install -r requirements.txt
@@ -70,7 +74,7 @@ pip install -r requirements.txt
 ### 3. 配置
 
 ```bash
-cp .env.example .env   # 填入 API_FOOTBALL_KEY
+cp .env.example .env   # 填入 API_FOOTBALL_KEY 和数据库连接信息
 ```
 
 ### 4. 初始化数据库
@@ -184,3 +188,189 @@ football_valuation/
 5. **估值 ≠ 转会费**：`transfers` 表独立记录真实成交价。
 6. **数据血缘**：每个指标通过 `stat_provenance` 追踪来源和计算版本。
 7. **缺失不伪装**：评分模型明确报告覆盖率，绝不把缺失数据当 0 或均值。
+
+## 许可证与数据声明
+
+- 本仓库**代码**以 [MIT License](LICENSE) 发布，© 2026 leal2pa1n-dotcom。
+- `data/` 目录中的样本数据（FBref CSV、市场身价 CSV、球员名称表等）来自第三方公开来源，仅用于研究与演示，**不在 MIT 许可范围内**，其版权与使用条款归原数据提供方所有。
+- 项目接入的外部数据源（FPL、API-Football、FBref、StatsBomb、Transfermarkt、CIES/KPMG 等）各有自身许可与使用条款，使用前请自行确认合规。
+
+---
+
+## English
+
+A **sustainably updatable** football player valuation database (not just data stitched together from a few websites).
+
+Core design: multi-source ingestion → data lineage tracking → position-specific rating model → market value model → historical snapshots.
+
+### Architecture
+
+```
+Data sources (FPL / API-Football / FBref / StatsBomb / Transfermarkt)
+        ↓  ETL + data lineage (stat_provenance)
+Raw stats (player_stats, by season)
+        ↓  normalization + percentiles + position weights
+100 fields → 8-dimension ratings (player_dimension_scores)
+        ↓  coverage + confidence
+Composite rating (0–100)
+        ↓  age curve + league strength
+Market value model (player_market_values)
+```
+
+#### Core tables (13)
+
+| Table | Purpose |
+|---|---|
+| `competitions` / `clubs` | Competitions / clubs |
+| `club_external_ids` / `player_external_ids` | Cross-source ID mapping (API-Football/FPL/Opta/TM...) |
+| `players` | Player master table (internal ID + Simplified Chinese common name `name_zh`) |
+| `player_club_history` | Player club history |
+| `player_stats` | Per-season performance stats (raw + derived metrics) |
+| `player_market_values` | **Core valuation table** (player + date + provider + type) |
+| `player_ratings` | Legacy ratings (superseded by dimension_scores) |
+| `player_dimension_scores` | **8-dimension ratings + coverage + confidence** |
+| `stat_provenance` | **Data lineage**: source / version / quality / confidence per metric |
+| `transfers` | Actual transfer fees (kept separate from valuations) |
+| `player_consensus_values` | Multi-source consensus valuations |
+
+### Rating model
+
+#### Position-specific 8-dimension weights
+
+Configured in `config/position_weights.json` (editable). Dimensions: SCORING / CREATING / PROGRESSION / BALL_CONTROL / DRIBBLING / DEFENDING / PRESSING_PROXY / AERIAL (5 dimensions for goalkeepers).
+
+#### 100-field specification
+
+`config/stat_definitions.json` defines 100 fields; each is annotated with:
+- `source_type`: DIRECT / DERIVED / PROXY / MISSING
+- `source`: api / statsbomb / self
+- calculation method + rating weight
+
+#### Key rules
+
+1. **Never fill missing values with 0/50**: double re-weighting within and across dimensions
+2. **Coverage** `data_coverage`: share of ideal weights covered by real data
+3. **Confidence** `confidence`: coverage × playing-time factor
+4. **Fallback chain**: `DIRECT → STATSBOMB → DERIVED → PROXY → MISSING`
+5. **Data lineage**: `stat_provenance` records the source, calculation version and quality of every metric
+
+### Quick start
+
+#### 1. Install PostgreSQL
+
+Install PostgreSQL 14 or newer (official installer on Windows; `brew install postgresql@16` on macOS), create the `football_valuation` database, and set the connection details in `.env` for your environment (see `.env.example`; change its example username/password).
+
+#### 2. Install dependencies
+
+Requires Python 3.11+.
+
+```bash
+pip install -r requirements.txt
+```
+
+#### 3. Configure
+
+```bash
+cp .env.example .env   # fill in API_FOOTBALL_KEY and database connection settings
+```
+
+#### 4. Initialize the database
+
+```bash
+python -m db.init_db
+```
+
+#### 5. Ingest data (pick what you need)
+
+```bash
+# FPL free data (2025/26 current season, 581 players)
+python -m etl.seed_fpl
+
+# API-Football (free tier covers 2022-2024 seasons only)
+python -m etl.runner --season 2024
+
+# Cross-source dedupe (merge duplicate fpl + api_football players)
+python -m etl.dedup
+
+# Simplified Chinese common names
+python -m etl.apply_zh_names
+
+# FBref CSV import (shooting/passing/defense/possession/misc, manually exported)
+python -m etl.import_fbref --season "2025/26"
+
+# StatsBomb event data (auto-fetched; free competitions such as PL 2015/16)
+python -m etl.import_statsbomb --comp 2 --season 27 --season-label "2015/16"
+
+# Transfermarkt/CIES valuation CSV
+python -m etl.importers --file values.csv --provider TM
+```
+
+#### 6. Compute ratings + market values
+
+```bash
+python -m rating.pipeline --season "2025/26"
+```
+
+#### 7. Start the API
+
+```bash
+uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
+# Docs: http://127.0.0.1:8000/docs
+```
+
+#### 8. Daily auto-update
+
+```bash
+python -m scheduler.jobs
+```
+
+### API endpoints
+
+| Endpoint | Description |
+|---|---|
+| `GET /players` | Player list (`search`/`club`/`position` filters) |
+| `GET /players/{id}` | Player detail (external IDs, history, stats, valuations) |
+| `GET /ratings` | **Rating list** (8 dimensions + coverage + confidence + market value) |
+| `GET /market-values` | Valuation list (`player_id`/`provider`/`as_of`) |
+| `GET /market-values/history/{player_id}` | Valuation history for one player |
+| `GET /clubs` | Club list |
+| `GET /health` | Health check |
+
+### Data sources
+
+| Source | Type | Provides | Status |
+|---|---|---|---|
+| **FPL** | API | 25/26 basic stats (xG/xA/ICT/defense) | ✅ Free |
+| **API-Football** | API | Players/teams/stats | ⚠️ Free tier covers 2022–2024 only |
+| **FBref** | CSV | Shooting/passing/defense/possession/misc | ⚠️ Cloudflare-protected, export manually |
+| **StatsBomb Open Data** | Events | Carries/dribbles/aerials/pressures/interceptions | ✅ Free (PL 2015/16 etc.) |
+| **Transfermarkt** | CSV | Market values | ❌ AWS CAPTCHA, export manually |
+| **CIES/KPMG** | CSV | Transfer valuations | ❌ No API, import manually |
+
+### Project layout
+
+```
+football_valuation/
+├── config/              # Rating model config (weights / 100 fields / league strength / age curve)
+├── db/                  # PostgreSQL schema + SQLAlchemy models
+├── etl/                 # Data fetching + importers (FPL, API-Football, FBref, StatsBomb, valuations)
+├── rating/              # Rating engine (normalization, scoring, market value, pipeline)
+├── api/                 # FastAPI
+└── scheduler/           # Scheduled jobs
+```
+
+### Design principles
+
+1. **Internal ID**: `players.id` is the only primary key; never join on names.
+2. **Cross-source mapping**: `player_external_ids` stores IDs from every source.
+3. **Valuation partitioning**: `(player, date, provider, type)` is unique, so TM/CIES/KPMG/MODEL valuations can coexist.
+4. **Historical snapshots**: every update carries a `valuation_date`, preserving time series.
+5. **Valuation ≠ transfer fee**: actual fees are recorded separately in `transfers`.
+6. **Data lineage**: every metric traces its source and calculation version via `stat_provenance`.
+7. **No fake precision on missing data**: the rating model reports coverage explicitly and never treats missing data as 0 or the mean.
+
+### License and data notice
+
+- **Code** in this repository is released under the [MIT License](LICENSE) © 2026 leal2pa1n-dotcom.
+- Sample data under `data/` (FBref CSVs, market value CSVs, player name tables, etc.) comes from third-party public sources, is included for research and demonstration only, and is **not covered by the MIT License**; copyright and terms belong to the original providers.
+- External data sources used by the project (FPL, API-Football, FBref, StatsBomb, Transfermarkt, CIES/KPMG, etc.) each have their own terms of use; verify compliance before use.

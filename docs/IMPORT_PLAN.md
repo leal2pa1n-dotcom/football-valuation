@@ -13,7 +13,7 @@
 每天跑一条，`--skip-imported` 保证断点续跑：
 
 ```bash
-cd C:\Users\leal2\Desktop\EXPERI\football_valuation
+cd football-valuation
 
 # 第 1–3 天：A 档（11 个顶级联赛）
 python -m etl.import_leagues --priority A --season 2024 --limit 4 --skip-imported
